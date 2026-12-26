@@ -209,9 +209,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .qcard label{display:block;font-size:14px;line-height:1.5;color:#f3ecff;margin-bottom:10px}
 .qcard textarea{width:100%;resize:none;border-radius:12px;border:1px solid rgba(246,210,122,.35);background:rgba(10,6,25,.6);color:#fff;font:16px 'Poppins',sans-serif;padding:10px 12px;outline:none}
 .qcard textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,210,122,.2)}
-.emojis{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-height:230px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px}
-.emo-btn{font-size:22px;padding:5px 0;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);cursor:pointer;line-height:1.2;transition:transform .15s,background .15s}
-.emo-btn.sel{background:rgba(246,210,122,.35);border-color:var(--gold);transform:scale(1.1)}
+.emo-input{display:block;width:100%;text-align:center;font-size:34px;padding:10px;border-radius:12px;border:1px solid rgba(246,210,122,.35);background:rgba(10,6,25,.6);color:#fff;outline:none}
+.emo-input::placeholder{font-size:15px;color:#9b90b8}
+.emo-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,210,122,.2)}
 .picked{margin-top:10px;font-size:13px;color:#cfc6e6;text-align:center}
 .qerr{color:#ffb3cc;font-size:13px;min-height:20px;margin:6px 0 10px}
 #sendBox{display:none;text-align:center;animation:up .7s both}
@@ -394,7 +394,7 @@ const CONFIG = {
   questions: [
     { q:"Something you wish for with all your heart, but you know it has no chance of ever happening in your life.", short:"Impossible wish 🌙", type:"text" },
     { q:"Something you wish for, and you are sure you will keep going after until you get it.", short:"Promised wish 🎯", type:"text" },
-    { q:"What's your review of me? Answer with ONE emoji only (no typing!).", short:"Review of me ✨", type:"emoji" }
+    { q:"What's your review of me? Answer with ONE emoji only (from your keyboard, no text!).", short:"Review of me ✨", type:"emoji" }
   ],
   // {age}, {ageth}, {name} ennu ezhuthiyal automatic aayi maarum
   typedLine: "{age} aayi ennu vechu mass venda,vlya standard aavaukayum vnda ... praying for a best year ! 💫",
@@ -406,9 +406,9 @@ const CONFIG = {
 };
 // Chocolate varieties & prices (ishtam pole maattam)
 const CHOC = {
-  dairy:  { name:"Dairy Milk",    list:[["Classic Small","₹10"],["Classic Medium","₹40"],["Silk Big","₹175"]] },
-  kitkat: { name:"KitKat",        list:[["2 Finger mini bar","₹10"],["3 Finger","₹25"],["4 finger","₹40"]] },
-  munch:  { name:"Munch",         list:[["Munch","₹10"],["Munch","₹25"],["Munch","₹40"]] }
+  dairy:  { name:"Dairy Milk",    list:[["Classic Small","₹10(😢next year il valuth nookam)"],["Classic Medium","₹40"],["Silk Big","₹175"]] },
+  kitkat: { name:"KitKat",        list:[["2 Finger mini bar","₹10(😢next year il valuth nookam)"],["3 Finger","₹25"],["4 finger","₹40"]] },
+  munch:  { name:"Munch",         list:[["Munch","₹10(😢next year il valuth nookam)"],["Munch","₹25"],["Munch","₹40"]] }
 };
 /* ======================================================= */
 const $ = s => document.querySelector(s);
@@ -632,7 +632,7 @@ function blowCandles(){
   $('#blowBtn').style.display='none';$('#cakeNext').style.display='inline-block';
 }
 /* ---- ONE-TIME LUCK (per device, or per Google account if Firebase is set) one time mattaaaaan ---- */
-const LOCK_KEY='bday19_luck_v4';
+const LOCK_KEY='bday19_luck_v5';
 const getPlay=()=>{try{return JSON.parse(localStorage.getItem(LOCK_KEY)||'null')}catch(e){return null}};
 const setPlay=o=>{try{localStorage.setItem(LOCK_KEY,JSON.stringify(o))}catch(e){}};
 let db=null,fbUser=null,fbReady=false;
@@ -681,17 +681,12 @@ function saveAnswers(a){
 }
 /* =====================  3 QUESTIONS  +  SCREENSHOT  +  INSTAGRAM  ===================== */
 const IG=CONFIG.instagram;
-const EMOJIS=(()=>{
-  const out=[],ranges=[[0x1F600,0x1F64F],[0x1F910,0x1F9FF],[0x1FA70,0x1FAFF],[0x1F300,0x1F5FF],[0x1F680,0x1F6FF],[0x2600,0x27BF],[0x2B00,0x2BFF]];
-  for(const [a,b] of ranges)for(let c=a;c<=b;c++){
-    if(c>=0x1F1E6&&c<=0x1F1FF)continue;      // flag letters
-    if(c>=0x1F3FB&&c<=0x1F3FF)continue;      // skin-tone modifiers
-    const ch=String.fromCodePoint(c);
-    if(!/\p{Emoji}/u.test(ch))continue;
-    out.push(/\p{Emoji_Presentation}/u.test(ch)?ch:ch+'\uFE0F');
-  }
-  return out;
-})();
+/* oru string-ile avasaanathe emoji mathram edukkum, text ozhivaakkum */
+function lastEmoji(t){
+  const parts=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(t)].map(x=>x.segment)
+    :(t.match(/(\p{Regional_Indicator}{2}|\p{Extended_Pictographic}(\uFE0F|\p{Emoji_Modifier})?(\u200D\p{Extended_Pictographic}(\uFE0F|\p{Emoji_Modifier})?)*)/gu)||[]);
+  return parts.filter(p=>/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(p)).pop()||'';
+}
 let answers=null,pickedEmoji='',shotCache=null;
 (function buildQuestions(){
   const list=$('#qList');
@@ -699,14 +694,14 @@ let answers=null,pickedEmoji='',shotCache=null;
     const d=document.createElement('div');d.className='qcard';
     const l=document.createElement('label');l.textContent=(i+1)+'. '+q.q;d.appendChild(l);
     if(q.type==='emoji'){
-      const pv=document.createElement('div');pv.className='picked';pv.textContent='Scroll & tap one emoji 👆';
-      const g=document.createElement('div');g.className='emojis';
-      EMOJIS.forEach(e=>{
-        const b=document.createElement('button');b.type='button';b.className='emo-btn';b.textContent=e;
-        b.onclick=()=>{pickedEmoji=e;g.querySelectorAll('.emo-btn').forEach(x=>x.classList.toggle('sel',x===b));pv.textContent='You picked '+e;vibe(15)};
-        g.appendChild(b);
+      const inp=document.createElement('input');inp.type='text';inp.className='emo-input';inp.placeholder='Keyboard-ile emoji idu 😊';
+      inp.setAttribute('autocomplete','off');
+      const pv=document.createElement('div');pv.className='picked';pv.textContent='Oru emoji mathram 👆';
+      inp.addEventListener('input',()=>{
+        const typed=inp.value;pickedEmoji=lastEmoji(typed);inp.value=pickedEmoji;
+        pv.textContent=pickedEmoji?'You picked '+pickedEmoji:(typed?'Text pattilla, emoji mathram 🙂':'Oru emoji mathram 👆');
       });
-      d.appendChild(g);d.appendChild(pv);
+      d.appendChild(inp);d.appendChild(pv);
     }else{
       const t=document.createElement('textarea');t.id='qa'+i;t.rows=3;t.maxLength=220;t.placeholder='Type your answer...';
       t.setAttribute('autocomplete','off');d.appendChild(t);
