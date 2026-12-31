@@ -632,7 +632,7 @@ function blowCandles(){
   $('#blowBtn').style.display='none';$('#cakeNext').style.display='inline-block';
 }
 /* ---- ONE-TIME LUCK (per device, or per Google account if Firebase is set) one time mattaaaaan ---- */
-const LOCK_KEY='bday19_luck_v5';
+const LOCK_KEY='bday19_luck_v1';
 const getPlay=()=>{try{return JSON.parse(localStorage.getItem(LOCK_KEY)||'null')}catch(e){return null}};
 const setPlay=o=>{try{localStorage.setItem(LOCK_KEY,JSON.stringify(o))}catch(e){}};
 let db=null,fbUser=null,fbReady=false;
