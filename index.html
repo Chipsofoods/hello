@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07050f">
+<title>Happy 19th Birthday 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+  --gold:#f6d27a; --gold2:#e0a93b; --rose:#ff5d8f; --violet:#7b4dff; --bg:#07050f;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--bg);color:#fff;font-family:'Poppins',sans-serif;overflow-x:hidden}
+/* ---------- living background ---------- */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 20% 10%,#1d1140 0%,transparent 55%),radial-gradient(ellipse at 85% 90%,#3a0f3a 0%,transparent 55%),#07050f}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:drift 18s ease-in-out infinite alternate}
+.blob.b1{width:340px;height:340px;background:#7b4dff;top:-80px;left:-80px}
+.blob.b2{width:300px;height:300px;background:#ff5d8f;bottom:-60px;right:-60px;animation-delay:-6s}
+.blob.b3{width:240px;height:240px;background:#f6d27a;top:45%;left:55%;opacity:.22;animation-delay:-11s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.25)}}
+.stars{position:absolute;inset:0}
+.stars i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
+.balloons{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.balloons span{position:absolute;bottom:-80px;font-size:34px;animation:rise linear infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+@keyframes rise{to{transform:translateY(-120vh) rotate(18deg)}}
+#confetti{position:fixed;inset:0;z-index:50;pointer-events:none}
+/* ---------- screens ---------- */
+.screen{display:none;position:relative;z-index:2;min-height:100vh;padding:28px 18px 50px;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.screen.active{display:flex;animation:fadeIn .7s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.gold{background:linear-gradient(120deg,#fff3c4,#f6d27a 35%,#e0a93b 60%,#fff3c4);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.script{font-family:'Great Vibes',cursive}
+.serif{font-family:'Playfair Display',serif}
+h2.title{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,40px);margin-bottom:8px}
+.sub{color:#cfc6e6;font-size:14px;margin-bottom:22px;max-width:420px}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:600;font-size:16px;padding:14px 34px;border-radius:50px;color:#2a1a00;background:linear-gradient(135deg,#fff0b8,#f6d27a 45%,#e0a93b);box-shadow:0 8px 30px rgba(246,210,122,.35),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 40px rgba(246,210,122,.5)}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:sweep 3s infinite}
+@keyframes sweep{to{left:160%}}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:none;backdrop-filter:blur(8px)}
+/* ---------- intro ---------- */
+.giftwrap{cursor:pointer;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.gbox{position:relative;width:150px;height:130px;margin:0 auto}
+.gbox .lid{position:absolute;top:0;left:-8px;width:166px;height:42px;background:linear-gradient(135deg,#ff7aa5,#ff3d7a);border-radius:8px;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,.4);transition:transform .8s cubic-bezier(.5,-0.6,.4,1.4)}
+.gbox .body{position:absolute;top:38px;left:0;width:150px;height:92px;background:linear-gradient(135deg,#ff5d8f,#c71f5e);border-radius:0 0 10px 10px;box-shadow:0 16px 30px rgba(0,0,0,.5)}
+.gbox .rib{position:absolute;top:0;left:62px;width:26px;height:130px;background:linear-gradient(90deg,#f6d27a,#e0a93b);z-index:4}
+.gbox .bow{position:absolute;top:-30px;left:40px;font-size:60px;z-index:5;transition:transform .8s}
+.gbox.open .lid{transform:translateY(-90px) rotate(-25deg)}
+.gbox.open .bow{transform:translateY(-100px) rotate(20deg) scale(.8)}
+.tap{margin-top:28px;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+/* ---------- hero ---------- */
+.big19{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(110px,30vw,200px);line-height:.9;filter:drop-shadow(0 0 30px rgba(246,210,122,.5))}
+.hb{font-size:clamp(38px,10vw,64px);line-height:1.1}
+.name{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,5vw,30px);color:#ffd9e6;margin:8px 0 18px}
+.typed{min-height:48px;color:#d9d0f0;max-width:440px;margin-bottom:26px;font-size:15px}
+/* portrait */
+.portrait{position:relative;width:min(70vw,290px);height:min(88vw,360px);margin:0 auto 26px;perspective:900px}
+.ptilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .15s}
+.pborder{position:absolute;inset:-6px;border-radius:150px 150px 24px 24px;background:conic-gradient(from 0deg,#f6d27a,#ff5d8f,#7b4dff,#f6d27a,#fff3c4,#f6d27a);animation:spin 6s linear infinite;filter:blur(1px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pwrap{position:absolute;inset:0;border-radius:145px 145px 20px 20px;overflow:hidden}
+.pborder{overflow:hidden}
+.pimg{position:absolute;inset:3px;border-radius:142px 142px 18px 18px;background:#1a1230 center/cover no-repeat;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#bda8ff;font-size:13px;overflow:hidden}
+.pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%);transform:translateX(-120%);animation:glint 4s infinite}
+@keyframes glint{60%,100%{transform:translateX(120%)}}
+.pglow{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,93,143,.35),transparent 65%);z-index:-1;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.7}}
+.badge{position:absolute;right:-18px;bottom:30px;width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#fff0b8,#e0a93b);color:#3a2300;font-family:'Playfair Display',serif;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transform:translateZ(60px);animation:float 3s ease-in-out infinite}
+.crown{position:absolute;top:-42px;left:50%;transform:translateX(-50%) translateZ(50px);font-size:46px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.spark{position:absolute;font-size:20px;animation:tw 2s infinite}
+/* ---------- 3D gallery ring ---------- */
+.scene3d{width:150px;height:200px;perspective:1000px;margin:30px auto 50px}
+.ring{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:ringspin 20s linear infinite}
+.scene3d{cursor:pointer}
+.scene3d.paused .ring{animation-play-state:paused}
+@keyframes ringspin{from{transform:translateZ(var(--r,0px)) rotateY(0deg)}to{transform:translateZ(var(--r,0px)) rotateY(-360deg)}}
+.face3d{position:absolute;inset:0;border-radius:14px;padding:5px;background:linear-gradient(135deg,#fff0b8,#e0a93b,#fff0b8);box-shadow:0 10px 30px rgba(0,0,0,.6);-webkit-box-reflect:below 6px linear-gradient(transparent 70%,rgba(255,255,255,.25))}
+.face3d .in{width:100%;height:100%;border-radius:10px;background:#241845 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:40px;position:relative;overflow:hidden}
+.face3d .in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-120%);animation:glint 5s infinite}
+/* ---------- wishes ---------- */
+.wishes{display:grid;gap:14px;width:100%;max-width:440px;margin-bottom:26px}
+.wcard{padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(246,210,122,.3);backdrop-filter:blur(10px);text-align:left;font-size:15px;line-height:1.6;opacity:0;transform:translateY(30px);animation:up .7s forwards}
+.wcard b{color:var(--gold);display:block;font-family:'Playfair Display',serif;font-size:18px;margin-bottom:4px}
+@keyframes up{to{opacity:1;transform:none}}
+/* ---------- do you hate me ---------- */
+.hate-q{font-family:'Playfair Display',serif;font-size:clamp(34px,9vw,58px);font-weight:800;margin:8px 0 6px}
+.taunt{min-height:28px;color:#ffb3cc;font-size:15px;margin:6px 0 20px}
+.opts{display:flex;gap:18px;align-items:center;justify-content:center;min-height:70px;position:relative}
+.opt{font-size:18px;padding:14px 42px}
+#yesBtn{background:linear-gradient(135deg,#ff9aa2,#ff4d6d);color:#fff;box-shadow:0 8px 24px rgba(255,77,109,.4);transition:left .18s,top .18s,transform .18s;z-index:60}
+#noBtn{transition:transform .25s}
+.hint{margin-top:22px;font-size:11px;color:#9b90b8;letter-spacing:.5px}
+/* ---------- congrats scene ---------- */
+.night{position:relative;width:min(92vw,440px);height:340px;border-radius:26px;overflow:hidden;background:linear-gradient(#0e0a2e,#3b1b66 70%,#8a3a7a);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 2px rgba(246,210,122,.4);margin:14px 0 22px}
+.moon{position:absolute;top:24px;right:34px;width:54px;height:54px;border-radius:50%;background:#fff6d6;box-shadow:0 0 40px 10px rgba(255,246,214,.5)}
+.hill{position:absolute;bottom:-40px;border-radius:50%}
+.hill.h1{left:-20%;width:90%;height:150px;background:#1a0f3a}
+.hill.h2{right:-25%;width:100%;height:130px;background:#241450}
+.hill.h3{left:10%;width:90%;height:100px;background:#2e1a5e}
+.nstar{position:absolute;font-size:12px;animation:tw 2s infinite}
+.sgift{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);cursor:pointer;animation:jump 1.4s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-18px)}}
+.sgift .gbox{transform:scale(.8)}
+.sgift::after{content:"";position:absolute;left:50%;top:50%;width:230px;height:230px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(246,210,122,.45),transparent 65%);z-index:-1;animation:pulse 2s infinite}
+/* ---------- slots ---------- */
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%;max-width:520px;margin:6px 0 10px}
+.slot{perspective:700px;aspect-ratio:3/4;cursor:pointer}
+.slot .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.slot.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.front{background:linear-gradient(145deg,#3b2a78,#1d1245);border:1px solid rgba(246,210,122,.45);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.front span{font-family:'Playfair Display',serif;font-weight:800;font-size:22px;color:var(--gold)}
+.front i{font-style:normal;font-size:22px}
+.slot:hover .front{transform:translateY(-4px);transition:.2s}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#fff7dc,#f6d27a);color:#3a2300;font-size:10px;font-weight:600;padding:4px}
+.back svg{width:78%;height:auto}
+.back .emo{font-size:34px}
+.slots.locked .slot:not(.open){opacity:.3;pointer-events:none;transition:opacity .5s}
+/* ---------- price ---------- */
+.pcards{display:grid;gap:14px;width:100%;max-width:380px;margin-top:8px}
+.pcard{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(246,210,122,.4);color:#fff;cursor:pointer;font-family:inherit;backdrop-filter:blur(10px);transition:.25s}
+.pcard:hover{transform:translateY(-4px) scale(1.02);background:rgba(246,210,122,.15)}
+.pcard svg{width:58px;height:58px;flex:none}
+.pcard .v{font-size:12px;color:#cfc6e6}
+.pcard .t{font-weight:600;font-size:16px}
+.pcard .p{margin-left:auto;font-family:'Playfair Display',serif;font-size:24px;font-weight:800;color:var(--gold)}
+/* ---------- final shot card (kept simple so html2canvas renders it) ---------- */
+#shot{width:min(92vw,360px);padding:26px 22px 22px;border-radius:28px;background:linear-gradient(160deg,#2b1a5e,#5a1f6b 55%,#a02a5e);border:3px solid #f6d27a;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#shot .s1{font-family:'Great Vibes',cursive;font-size:34px;color:#f6d27a}
+#shot .s2{font-family:'Playfair Display',serif;font-weight:800;font-size:26px;color:#fff;margin-bottom:10px}
+#shot .stage{background:radial-gradient(circle,#fff3c4,#f6d27a 70%);border-radius:22px;padding:18px;margin:10px 0}
+#shot .stage svg{width:170px;height:170px}
+#shot .cname{font-family:'Playfair Display',serif;font-size:24px;font-weight:800;color:#f6d27a}
+#shot .cvar{font-size:13px;color:#e6dcff;margin:2px 0 10px}
+#shot .price{display:inline-block;background:#f6d27a;color:#3a2300;font-family:'Playfair Display',serif;font-weight:800;font-size:30px;padding:6px 26px;border-radius:50px}
+#shot .share{margin-top:16px;font-size:14px;color:#ffe3ef;font-weight:600}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#f6d27a;color:#2a1a00;padding:12px 22px;border-radius:30px;font-weight:600;z-index:99;opacity:0;pointer-events:none;transition:.4s}
+.toast.show{opacity:1}
+.upl{position:fixed;top:12px;right:12px;z-index:70;font-size:12px;padding:8px 14px}
+/* ===================== MOBILE FIRST FIXES ===================== */
+html{-webkit-text-size-adjust:100%}
+body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.screen{min-height:100vh;min-height:100dvh;padding-top:max(28px,env(safe-area-inset-top));padding-bottom:max(50px,env(safe-area-inset-bottom))}
+.btn{min-height:48px}
+.btn.upl{min-height:0;top:max(12px,env(safe-area-inset-top))}
+.portrait{touch-action:pan-y}
+@media (max-width:480px){
+  .blob{filter:blur(45px)}
+  .balloons span:nth-child(n+7){display:none}
+  .btn{font-size:15px;padding:13px 26px}
+  .opt{padding:13px 36px;font-size:17px}
+  .slots{gap:7px}
+  .front span{font-size:18px}.front i{font-size:16px}
+  .back{font-size:9px}.back .emo{font-size:26px}
+  .night{height:300px}
+  .pcard{padding:12px 14px;gap:10px}.pcard .p{font-size:21px}.pcard svg{width:48px;height:48px}
+  .scene3d{transform:scale(.9)}
+  .wcard{font-size:14px;padding:16px}
+  .sub{font-size:13px}
+}
+@media (max-height:640px){
+  .big19{font-size:100px}
+  .portrait{height:300px;width:230px}
+}
+@media (hover:none){
+  .btn:hover{transform:none;box-shadow:inherit}
+  .slot:hover .front{transform:none}
+  .pcard:hover{transform:none}
+}
+#imgOverlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.93);flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+#imgOverlay img{max-width:92%;max-height:68vh;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+#imgOverlay p{margin:14px 0;font-size:14px;color:#f6d27a;max-width:320px}
+/* ---- price slots (3 big) ---- */
+.slots.three{grid-template-columns:repeat(3,1fr);max-width:400px;gap:12px}
+.slots.three .slot{aspect-ratio:3/4.2}
+.slots.three .front span{font-size:30px}.slots.three .front i{font-size:26px}
+.slots.three .back{font-size:12px;padding:8px;gap:6px}
+.back .vv{font-size:11px;font-weight:600;line-height:1.2}
+.back .pr{font-family:'Playfair Display',serif;font-weight:800;font-size:24px;color:#8a1f4b}
+/* ---- cake ---- */
+.cake{position:relative;width:240px;height:230px;margin:44px auto 26px;cursor:pointer}
+.cake .plate{position:absolute;bottom:0;left:-24px;width:288px;height:22px;border-radius:50%;background:linear-gradient(#f0f0f5,#9a96b0);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.cake .layer{position:absolute;border-radius:16px 16px 10px 10px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.12)}
+.cake .l1{bottom:16px;left:0;width:240px;height:78px;background:linear-gradient(#ff8fb1,#ff4f86);display:flex;align-items:center;justify-content:center}
+.cake .l1 span{font-family:'Playfair Display',serif;font-weight:800;font-size:44px;color:#fff3c4;text-shadow:0 3px 6px rgba(0,0,0,.35)}
+.cake .l1::before{content:"";position:absolute;top:0;left:0;right:0;height:16px;border-radius:16px 16px 0 0;background:repeating-radial-gradient(circle at 10px 0,#fff 0 9px,transparent 10px 20px)}
+.cake .l2{bottom:92px;left:32px;width:176px;height:62px;background:linear-gradient(#fff3c4,#f6d27a)}
+.candles{position:absolute;left:32px;width:176px;bottom:152px;height:36px}
+.candle{position:absolute;bottom:0;width:10px;height:34px;border-radius:3px;background:repeating-linear-gradient(45deg,#fff 0 4px,#ff8fb1 4px 8px)}
+.flame{position:absolute;top:-22px;left:50%;width:12px;height:20px;margin-left:-6px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6b0,#ffb300 60%,#ff6a00);box-shadow:0 0 16px 7px rgba(255,170,0,.55);animation:flick .15s infinite alternate;transform-origin:50% 100%}
+@keyframes flick{to{transform:scale(1.1,.9) rotate(4deg)}}
+.cake.out .flame{opacity:0;transition:opacity .4s;animation:none}
+.cake.out .candle::after{content:"💨";position:absolute;top:-34px;left:-4px;font-size:16px;animation:smoke 1.6s forwards}
+@keyframes smoke{from{opacity:.9;transform:translateY(0)}to{opacity:0;transform:translateY(-40px)}}
+/* ---- 3 questions + screenshot + instagram ---- */
+input,textarea{-webkit-user-select:text;user-select:text}
+#qBox,#sendBox{width:100%;max-width:380px;margin-top:22px}
+.qtitle{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;margin-bottom:6px}
+.qsub{color:#cfc6e6;font-size:13px;margin-bottom:14px}
+.qcard{text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(246,210,122,.3);border-radius:18px;padding:14px;margin-bottom:12px;backdrop-filter:blur(10px)}
+.qcard label{display:block;font-size:14px;line-height:1.5;color:#f3ecff;margin-bottom:10px}
+.qcard textarea{width:100%;resize:none;border-radius:12px;border:1px solid rgba(246,210,122,.35);background:rgba(10,6,25,.6);color:#fff;font:16px 'Poppins',sans-serif;padding:10px 12px;outline:none}
+.qcard textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,210,122,.2)}
+.emo-input{display:block;width:100%;text-align:center;font-size:34px;padding:10px;border-radius:12px;border:1px solid rgba(246,210,122,.35);background:rgba(10,6,25,.6);color:#fff;outline:none}
+.emo-input::placeholder{font-size:15px;color:#9b90b8}
+.emo-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,210,122,.2)}
+.picked{margin-top:10px;font-size:13px;color:#cfc6e6;text-align:center}
+.qerr{color:#ffb3cc;font-size:13px;min-height:20px;margin:6px 0 10px}
+#sendBox{display:none;text-align:center;animation:up .7s both}
+.wave{font-weight:600;font-size:15px;color:var(--gold);margin-bottom:16px;line-height:1.8}
+.wave .w{display:inline-block;white-space:nowrap}
+.wave .w span{display:inline-block;animation:wv 1.5s ease-in-out infinite}
+@keyframes wv{0%,55%,100%{transform:translateY(0);color:#f6d27a}25%{transform:translateY(-7px);color:#fff}}
+.sendrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn.ig{background:linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5);color:#fff;box-shadow:0 8px 28px rgba(214,41,118,.45)}
+#shot .ref{font-size:11px;letter-spacing:1px;color:#e6dcff;opacity:.9;display:none}
+#shot .qa{margin-top:16px;text-align:left;display:none}
+#shot .qa-item{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+#shot .qa-q{font-size:11px;color:#f6d27a;font-weight:600;letter-spacing:.3px;margin-bottom:3px}
+#shot .qa-a{font-size:14px;color:#fff;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+#shot .qa-emoji{font-size:40px;text-align:center;line-height:1.2}
+#imgOverlay{overflow:auto}
+</style>
+</head>
+<body>
+<div class="bg">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="stars" id="stars"></div>
+</div>
+<div class="balloons" id="balloons"></div>
+<canvas id="confetti"></canvas>
+<!-- 1. INTRO -->
+<section class="screen active" id="s-intro">
+  <div class="giftwrap" id="introGift">
+    <div class="gbox" id="introBox"><div class="bow">🎀</div><div class="lid"></div><div class="rib"></div><div class="body"></div></div>
+  </div>
+  <p class="tap">Tap to open</p>
+</section>
+<!-- 2. HERO -->
+<section class="screen" id="s-hero">
+  <div class="script gold" style="font-size:clamp(26px,7vw,40px)">Happy Birthday</div>
+  <div class="portrait" id="portrait" style="margin-top:46px">
+    <div class="pglow"></div>
+    <div class="ptilt" id="ptilt">
+      <div class="crown">👑</div>
+      <div class="pborder"></div>
+      <div class="pimg" id="heroImg"><span style="font-size:70px">🎂</span></div>
+      <div class="badge" data-age>19</div>
+    </div>
+    <span class="spark" style="left:-26px;top:20%">✨</span>
+    <span class="spark" style="right:-24px;top:8%;animation-delay:.7s">⭐</span>
+    <span class="spark" style="left:-18px;bottom:12%;animation-delay:1.2s">✨</span>
+  </div>
+  <div class="big19 gold" id="bigNum">0</div>
+  <div class="hb gold serif">Happy <span data-ageth>19th</span> Birthday</div>
+  <div class="name" id="nameLine"></div>
+  <div class="typed" id="typed"></div>
+  <button class="btn" onclick="go('s-cake')">Munnottu ➜</button>
+</section>
+<!-- 2b. CAKE -->
+<section class="screen" id="s-cake">
+  <h2 class="title gold" id="cakeTitle">Make a wish 🕯️</h2>
+  <p class="sub" id="cakeSub">Oru wish manassil vijarikku, <b>Blow</b> thottu candles ooth!</p>
+  <div class="cake" id="cake" onclick="blowCandles()">
+    <div class="candles" id="candles"></div>
+    <div class="layer l2"></div>
+    <div class="layer l1"><span data-age>19</span></div>
+    <div class="plate"></div>
+  </div>
+  <button class="btn" id="blowBtn" onclick="blowCandles()">🌬️ Blow</button>
+  <button class="btn" id="cakeNext" style="display:none" onclick="go('s-gallery')">Munnottu ➜</button>
+</section>
+<!-- 3. GALLERY -->
+<section class="screen" id="s-gallery">
+  <h2 class="title gold">Ninte Memories 📸</h2>
+  <p class="sub">Ringil thottal nilkkum, veendum thottal  karangum ✨</p>
+  <div class="scene3d"><div class="ring" id="ring"></div></div>
+  <button class="btn" onclick="go('s-wish')">Aduthath ➜</button>
+</section>
+<!-- 4. WISHES -->
+<section class="screen" id="s-wish">
+  <h2 class="title gold">Ente Wishes 💌</h2>
+  <div class="wishes" id="wishes"></div>
+  <button class="btn" onclick="go('s-hate')">Oru chodyam ➜</button>
+</section>
+<!-- 5. DO YOU HATE ME -->
+<section class="screen" id="s-hate">
+  <div style="font-size:50px">🥺</div>
+  <div class="hate-q gold">Do you hate me?</div>
+  <div class="taunt" id="taunt">Sathyam parayanam...</div>
+  <div class="opts" id="opts">
+    <button class="btn opt" id="yesBtn" tabindex="-1">Yes</button>
+    <button class="btn opt ghost" id="noBtn">No</button>
+  </div>
+  <div class="hint">click yes if you can 😏</div>
+</section>
+<!-- 6. CONGRATS SCENE -->
+<section class="screen" id="s-scene">
+  <h2 class="title gold">Congratulations! 🎉</h2>
+  <p class="sub">Ninakku oru gift nd tto.....</p>
+  <div class="night" id="night">
+    <div class="moon"></div>
+    <div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div>
+    <div class="sgift" id="sceneGift"><div class="gbox"><div class="bow">🎀</div><div class="lid"></div><div class="rib"></div><div class="body"></div></div></div>
+  </div>
+  <button class="btn" onclick="startLuck()">Let's check your luck 🍀</button>
+</section>
+<!-- 7. LUCK 1 -->
+<section class="screen" id="s-luck1">
+  <h2 class="title gold">Choose one from this</h2>
+  <p class="sub">Oru edkk 👇(aaloich edutha mathi 50-500 rropayude vare nd )</p>
+  <div class="slots" id="slots1"></div>
+</section>
+<!-- 8. LUCK 2 -->
+<section class="screen" id="s-luck2">
+  <h2 class="title gold">Which chocolate? 🍫</h2>
+  <p class="sub">Ethenkilum onnu open cheyyu</p>
+  <div class="slots" id="slots2"></div>
+</section>
+<!-- 9. PRICE -->
+<section class="screen" id="s-price">
+  <h2 class="title gold" id="priceTitle">Choose your pack</h2>
+  <p class="sub">3 nnum 3 vilakal (eetavum vila koodiyath kittathirikkatte ) 👇</p>
+  <div class="slots three" id="slots3"></div>
+</section>
+<!-- LOCKED -->
+<section class="screen" id="s-used">
+  <div style="font-size:64px">⏳</div>
+  <h2 class="title gold">Ninte avasaram kazhinju 😅</h2>
+  <p class="sub" id="usedMsg">Luck test onte time only . !</p>
+  <div class="wcard" id="usedGift" style="display:none;animation:none;opacity:1;transform:none;text-align:center"></div>
+</section>
+<!-- 10. FINAL -->
+<section class="screen" id="s-final">
+  <div id="shot">
+    <div class="ref" id="shotRefTop" style="margin-bottom:4px"></div>
+    <div class="s1">Happy <span data-ageth>19th</span> Birthday</div>
+    <div class="s2" id="shotName"></div>
+    <div class="stage" id="shotArt"></div>
+    <div class="cname" id="shotChoc"></div>
+    <div class="cvar" id="shotVar"></div>
+    <div class="price" id="shotPrice"></div>
+    <div class="qa" id="shotQA"></div>
+    <div class="ref" id="shotRefBot" style="margin-top:14px"></div>
+  </div>
+  <!-- audio player -->
+  <audio id="giftAudio" controls preload="metadata" style="width:100%;max-width:360px;margin-top:22px"></audio>
+  <!-- 3 questions -->
+  <div id="qBox">
+    <div class="qtitle gold">3 quick questions 💭</div>
+    <div class="qsub">Gift-inte koode ithinum answer cheyyanam ketto</div>
+    <div id="qList"></div>
+    <div class="qerr" id="qErr"></div>
+    <button class="btn" id="qSubmit" type="button">Done ✅</button>
+  </div>
+  <!-- screenshot + instagram -->
+  <div id="sendBox">
+    <div class="wave" id="waveHint"></div>
+    <div class="sendrow">
+      <button class="btn" id="shotBtn" type="button">📷 Screenshot</button>
+    </div>
+  </div>
+</section>
+<div id="imgOverlay">
+  <img id="shotImg" alt="Birthday gift card">
+  <p>Instagram-il <b id="ovUser"></b> -nu ee <b>full image</b> ayakku 📤<br>Share sheet-il Instagram → Direct → <b id="ovUser2"></b> select cheyyu 🙏</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+    <button class="btn" id="shareBtn" type="button">📤 Share</button>
+    <button class="btn ig" id="chatBtn" type="button">💬 Open chat</button>
+    <button class="btn ghost" id="closeOv" type="button">Close</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* =====================  EDIT HERE phot add cheyyan   ===================== */
+const CONFIG = {
+  name: "machuuuuu",   // <- per/vilikkunna per ivide mathram maatiyaal mathi, ella idathum maarum
+  age: 19,
+  // Hero-yile (valiya frame) photo: oru photo mathram. HTML-inte koode ulla folder-il itt per ivide ezhuthuka.
+  heroPhoto: "rabee.jpg",            // udaharanam: "me.jpg"
+  // Audio: HTML-inte koode ulla folder-il audio file itt per ivide ezhuthuka
+  audio: "audio.mp3",
+  // 3D ring-il ethra photos venelum add cheyyaam (kurach alla, 5 muthal 30+ vare).
+  ringPhotos: ["a.jpg","b.jpg","c.jpg","d.jpg","e.jpg","f.jpg","g.jpg"],           // udaharanam: ["a.jpg","b.jpg","c.jpg","d.jpg","e.jpg","f.jpg"]
+  // Google account-wise one-time vendenkil Firebase config ivide itt (explanation chat-il). Illenkil null.
+  firebase: null,
+  // Instagram username (@ illathe). Send button ivarkku ayakkum.
+  instagram: "_sh.a_hid_",
+  // 3 chodyangal (type:"emoji" aanenkil emoji mathram, text type cheyyan pattilla)
+  questions: [
+    { q:"Something you wish for with all your heart, but you know it has no chance of ever happening in your life.", short:"Impossible wish 🌙", type:"text" },
+    { q:"Something you wish for, and you are sure you will keep going after until you get it.", short:"Promised wish 🎯", type:"text" },
+    { q:"What's your review of me? Answer with ONE emoji only (from your keyboard, no text!).", short:"Review of me ✨", type:"emoji" }
+  ],
+  // {age}, {ageth}, {name} ennu ezhuthiyal automatic aayi maarum
+  typedLine: "{age} aayi ennu vechu mass venda,vlya standard aavaukayum vnda ... praying for a best year ! 💫",
+  wishes: [
+    ["Happy {ageth}! 🎂", "Ee {age} enjoyyyyyy"],
+    ["Always smile 😊", "Ninte chiri aanu aaarkooo(i dont know who that isss)  ettavum ishtam. (ente bagyakkeeed 😊😊😊😊 )."],
+    ["Stay blessed ✨", "every  luck(including good and bad) is for you . "]
+  ]
+};
+// Chocolate varieties & prices (ishtam pole maattam)
+const CHOC = {
+  dairy:  { name:"Dairy Milk",    list:[["Classic Small","₹10(😢next year il valuth nookam)"],["Classic Medium","₹40"],["Silk Big","₹175"]] },
+  kitkat: { name:"KitKat",        list:[["2 Finger mini bar","₹10(😢next year il valuth nookam)"],["3 Finger","₹25"],["4 finger","₹40"]] },
+  munch:  { name:"Munch",         list:[["Munch","₹10(😢next year il valuth nookam)"],["Munch","₹25"],["Munch","₹40"]] }
+};
+/* ======================================================= */
+const $ = s => document.querySelector(s);
+/* ---- name / age ellayidathum onnichu (CONFIG-il maatiyal mathi) ---- */
+const ordinal=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+const fmt=t=>String(t).replace(/\{age\}/g,CONFIG.age).replace(/\{ageth\}/g,ordinal(CONFIG.age)).replace(/\{name\}/g,CONFIG.name);
+function applyConfig(){
+  document.title='Happy '+ordinal(CONFIG.age)+' Birthday 🎂';
+  document.querySelectorAll('[data-name]').forEach(e=>e.textContent=CONFIG.name);
+  document.querySelectorAll('[data-age]').forEach(e=>e.textContent=CONFIG.age);
+  document.querySelectorAll('[data-ageth]').forEach(e=>e.textContent=ordinal(CONFIG.age));
+}
+applyConfig();
+if(CONFIG.audio)$('#giftAudio').src=CONFIG.audio;else $('#giftAudio').style.display='none';
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('#'+id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+/* ---- background stars & balloons ---- */
+(function(){
+  const st=$('#stars');
+  for(let i=0;i<70;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.opacity=Math.random();st.appendChild(s)}
+  const b=$('#balloons'),em=['🎈','🎈','🎉','🎊','💛','✨','🎈'];
+  for(let i=0;i<12;i++){const s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=Math.random()*95+'%';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';s.style.fontSize=(24+Math.random()*22)+'px';s.style.opacity=.75;b.appendChild(s)}
+})();
+/* ---- confetti ---- */
+const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[],run=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function fire(n=140){
+  const cols=['#f6d27a','#ff5d8f','#7b4dff','#4de1c1','#fff','#ffb347'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight*0.6,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,g:.35,s:Math.random()*8+4,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:1});
+  if(!run){run=true;loop()}
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.006;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  parts=parts.filter(p=>p.l>0&&p.y<innerHeight+40);
+  if(parts.length)requestAnimationFrame(loop);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}
+}
+/* ---- intro ---- */
+$('#introGift').onclick=()=>{
+  $('#introBox').classList.add('open');fire(180);
+  setTimeout(()=>{go('s-hero');startHero()},1100);
+};
+/* ---- hero ---- */
+/* photos page thurakkumbol thanne load aakum; fail aayal veendum try cheyyum */
+const imgCache={};
+function loadImg(url){
+  if(!imgCache[url])imgCache[url]=new Promise((ok,fail)=>{
+    let n=0;
+    const attempt=()=>{
+      const src=n?url+'?r='+n:url,im=new Image();
+      im.onload=()=>ok(src);
+      im.onerror=()=>{if(++n<5)setTimeout(attempt,1000*n);else fail()};
+      im.src=src;
+    };
+    attempt();
+  });
+  return imgCache[url];
+}
+function setBg(el,url){loadImg(url).then(src=>{el.style.backgroundImage=`url("${src}")`;el.textContent=''}).catch(()=>{})}
+function renderPhotos(){
+  const hero=$('#heroImg');
+  if(CONFIG.heroPhoto)setBg(hero,CONFIG.heroPhoto);
+  const ringList=(CONFIG.ringPhotos&&CONFIG.ringPhotos.length)?CONFIG.ringPhotos:(CONFIG.heroPhoto?[CONFIG.heroPhoto]:[]);
+  // 3D ring
+  const ring=$('#ring');ring.innerHTML='';
+  const n=Math.max(6,ringList.length);
+  const R=Math.round((150/2+14)/Math.tan(Math.PI/n));
+  ring.style.setProperty('--r',(-R)+'px');                       // front photo screen-nte munnil nilkkaan
+  ring.style.animationDuration=Math.max(18,n*3)+'s';              // photos kooduthal aanenkil medhuvaaya thirikkal
+  $('.scene3d').style.perspective=Math.max(1000,Math.round(R*2.4))+'px';
+  for(let i=0;i<n;i++){
+    const f=document.createElement('div');f.className='face3d';
+    f.style.transform=`rotateY(${i*360/n}deg) translateZ(${R}px)`;
+    const inn=document.createElement('div');inn.className='in';
+    inn.textContent=['🎂','🎁','🎈','🎉','🍰','✨'][i%6];
+    if(ringList.length)setBg(inn,ringList[i%ringList.length]);
+    f.appendChild(inn);ring.appendChild(f);
+  }
+}
+renderPhotos();
+/* ring-il thottal nilkkum, veendum thottal  karangum */
+$('.scene3d').addEventListener('click',function(){this.classList.toggle('paused');vibe(15)});
+function startHero(){
+  $('#nameLine').textContent=CONFIG.name;
+  let n=0;const el=$('#bigNum');
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=CONFIG.age){clearInterval(t);fire(120)}},90);
+  const tx=fmt(CONFIG.typedLine),te=$('#typed');let i=0;te.textContent='';
+  setTimeout(()=>{const k=setInterval(()=>{te.textContent+=tx[i++]||'';if(i>=tx.length)clearInterval(k)},38)},1200);
+}
+/* 3D tilt on portrait */
+(function(){
+  const p=$('#portrait'),t=$('#ptilt');
+  function mv(x,y){const r=p.getBoundingClientRect();const dx=(x-r.left)/r.width-.5,dy=(y-r.top)/r.height-.5;t.style.transform=`rotateY(${dx*28}deg) rotateX(${-dy*28}deg)`}
+  p.addEventListener('pointermove',e=>mv(e.clientX,e.clientY));
+  p.addEventListener('pointerleave',()=>t.style.transform='');
+})();
+/* ---- wishes ---- */
+(function(){
+  const w=$('#wishes');
+  CONFIG.wishes.forEach((x,i)=>{const d=document.createElement('div');d.className='wcard';d.style.animationDelay=(.2+i*.5)+'s';d.innerHTML=`<b>${fmt(x[0])}</b>${fmt(x[1])}`;w.appendChild(d)});
+})();
+/* ---- DO YOU HATE ME (YES button cannot be clicked) ---- */
+const yes=$('#yesBtn'),no=$('#noBtn');
+const taunts=["Pidikkan nokk 😏","Athra eluppam alla 😂","Ayyo kittiyilla 🤭","Speed pora mone 🏃‍♂️💨","Njan poyi... bye! 👋","Nee ethra try cheythalum nadakkilla 😎","Yes aakkan ninakk kazhiyilla 🤣","Haha missed! 🎯","Mouse alla, phone aanenkilum rakshayilla 📱","Nalla thalli! Pakshe No click cheyyu 😇","Yes-inu bayankara pedi aanu 🙈","Aa No-yil ammunnu click cheyyu 👉"];
+let dodges=0,last=0;
+function dodge(){
+  dodges++;sfx('no');vibe(25);
+  const w=yes.offsetWidth,h=yes.offsetHeight,pad=12;
+  const nb=no.getBoundingClientRect();
+  let x,y,tries=0;
+  do{
+    x=pad+Math.random()*(innerWidth-w-pad*2);
+    y=pad+Math.random()*(innerHeight-h-pad*2);
+    tries++;
+  }while(tries<30 && (Math.abs(x-nb.left)<nb.width+20 && Math.abs(y-nb.top)<nb.height+20));
+  yes.style.position='fixed';yes.style.left=x+'px';yes.style.top=y+'px';
+  yes.style.transform=`rotate(${(Math.random()-.5)*50}deg) scale(${Math.max(.45,1-dodges*.04)})`;
+  $('#taunt').textContent=taunts[Math.floor(Math.random()*taunts.length)];
+  // No button gets bigger and friendlier
+  no.style.transform=`scale(${Math.min(1.5,1+dodges*.05)})`;
+  if(dodges===6)yes.textContent='Y e s ?';
+  if(dodges===12)yes.textContent='y';
+}
+['pointerenter','pointerdown','mousedown','mouseover','touchstart','touchend','click','focus'].forEach(ev=>{
+  yes.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();dodge()},{passive:false});
+});
+document.addEventListener('pointermove',e=>{
+  if(!$('#s-hate').classList.contains('active'))return;
+  const r=yes.getBoundingClientRect();
+  const d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
+  if(d<95&&Date.now()-last>120){last=Date.now();dodge()}
+});
+yes.addEventListener('keydown',e=>{e.preventDefault();dodge()});
+no.onclick=()=>{
+  yes.style.display='none';fire(220);go('s-scene');
+  setTimeout(()=>fire(150),600);
+};
+// stars in the night scene
+(function(){
+  const n=$('#night');
+  for(let i=0;i<22;i++){const s=document.createElement('span');s.className='nstar';s.textContent=Math.random()>.5?'✦':'·';s.style.left=Math.random()*90+'%';s.style.top=Math.random()*55+'%';s.style.animationDelay=Math.random()*2+'s';n.appendChild(s)}
+})();
+$('#sceneGift').onclick=()=>{fire(100);startLuck()};
+/* ---- chocolate drawings (own simple illustrations) ---- */
+function chocoSVG(t){
+  if(t==='dairy') return `<svg viewBox="0 0 120 120"><g transform="rotate(-10 60 60)"><rect x="24" y="10" width="72" height="100" rx="10" fill="#4b1f8f" stroke="#f6d27a" stroke-width="3"/><path d="M24 74 Q60 56 96 74 L96 100 Q96 110 86 110 L34 110 Q24 110 24 100Z" fill="#5a2a1a"/><g stroke="#3b1a10" stroke-width="2"><path d="M24 88H96M48 66V110M72 66V110"/></g><path d="M24 74 Q60 56 96 74" fill="none" stroke="#f6d27a" stroke-width="3"/><text x="60" y="38" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="14" fill="#fff">Dairy</text><text x="60" y="54" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="14" fill="#f6d27a">Milk</text></g></svg>`;
+  if(t==='kitkat') return `<svg viewBox="0 0 120 120"><g transform="rotate(-10 60 60)"><rect x="12" y="34" width="96" height="52" rx="8" fill="#d71920"/><rect x="12" y="34" width="96" height="52" rx="8" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M12 58H108" stroke="#fff" stroke-width="14"/><text x="60" y="63" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="15" fill="#d71920">KitKat</text><g fill="#6b3a1e"><rect x="22" y="22" width="14" height="16" rx="2"/><rect x="40" y="20" width="14" height="18" rx="2"/><rect x="58" y="20" width="14" height="18" rx="2"/><rect x="76" y="22" width="14" height="16" rx="2"/></g></g></svg>`;
+  if(t==='munch') return `<svg viewBox="0 0 120 120"><g transform="rotate(-10 60 60)"><rect x="10" y="38" width="100" height="44" rx="10" fill="#f28c28" stroke="#fff" stroke-width="2.5"/><text x="60" y="67" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="20" fill="#fff">Munch</text></g></svg>`;
+  return `<svg viewBox="0 0 120 120"><defs><radialGradient id="fg" cx="35%" cy="30%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e0a93b"/><stop offset="1" stop-color="#8a5a12"/></radialGradient></defs><path d="M60 8 L48 22 H72Z" fill="#e0a93b"/><circle cx="60" cy="66" r="44" fill="url(#fg)"/><g stroke="#8a5a12" stroke-width="1.5" opacity=".6" fill="none"><path d="M24 50 Q40 44 52 54M96 52 Q80 44 68 54M30 90 Q44 80 56 90M92 88 Q78 80 66 90"/></g><circle cx="60" cy="66" r="15" fill="#fff" opacity=".9"/><text x="60" y="71" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="11" fill="#7a1f1f">FR</text></svg>`;
+}
+/* ---- slot builder ---- */
+function buildSlots(el,items,onPick,onOpen){
+  el.innerHTML='';el.classList.remove('locked');let locked=false;
+  items.forEach((it,i)=>{
+    const d=document.createElement('div');d.className='slot';
+    d.innerHTML=`<div class="in"><div class="face front"><span>${i+1}</span><i>🎁</i></div><div class="face back">${it}</div></div>`;
+    d.onclick=()=>{if(locked)return;locked=true;if(onOpen)onOpen();d.classList.add('open');el.classList.add('locked');sfx('pop');vibe(40);fire(70);setTimeout(()=>onPick(i),1900)};
+    el.appendChild(d);
+  });
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* ---- luck 1 : all slots = chocolate ---- */
+$('#s-luck1').addEventListener('transitionstart',()=>{});
+const obs=new MutationObserver(()=>{
+  if($('#s-luck1').classList.contains('active') && !$('#slots1').children.length){
+    buildSlots($('#slots1'),Array(10).fill('<div class="emo">🍫</div>Chocolate!'),()=>go('s-luck2'),lockNow);
+  }
+  if($('#s-luck2').classList.contains('active') && !$('#slots2').children.length){
+    const keys=Object.keys(CHOC);
+    const types=shuffle(Array.from({length:10},(_,i)=>keys[i%keys.length]));   // CHOC-il ullava mathram
+    buildSlots($('#slots2'),types.map(t=>chocoSVG(t)+`<div>${CHOC[t].name}</div>`),i=>showPrice(types[i]));
+  }
+});
+document.querySelectorAll('.screen').forEach(s=>obs.observe(s,{attributes:true,attributeFilter:['class']}));
+/* ---- price ---- */
+function showPrice(type){
+  const c=CHOC[type];
+  $('#priceTitle').textContent=c.name+' 🍫';
+  const list=shuffle([...c.list]);
+  buildSlots($('#slots3'),list.map(([v,p])=>`<div class="vv">${v}</div><div class="pr">${p}</div>`),i=>showFinal(type,list[i][0],list[i][1]));
+  go('s-price');
+}
+/* ---- final card ---- */
+function showFinal(type,v,p){
+  const r={choc:CHOC[type].name,variety:v,price:p,type};
+  saveResult(r);
+  renderFinal(r,null);
+  go('s-final');sfx('win');vibe([60,40,60]);fire(220);setTimeout(()=>fire(150),700);
+}
+function renderFinal(r,ans){
+  const type=r.type||Object.keys(CHOC).find(k=>CHOC[k].name===r.choc)||Object.keys(CHOC)[0];
+  $('#shotName').textContent=CONFIG.name;
+  $('#shotArt').innerHTML=chocoSVG(type);
+  $('#shotChoc').textContent=r.choc;
+  $('#shotVar').textContent=r.variety+' • now available';
+  $('#shotPrice').textContent=r.price;
+  applyAnswers(ans);
+}
+/* ---- sound effects & vibration ---- */
+let ac;
+function sfx(t){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const f={pop:[520,900],win:[523,1047],no:[320,170]}[t]||[600,600];
+    const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+    o.type=t==='no'?'square':'sine';
+    o.frequency.setValueAtTime(f[0],ac.currentTime);o.frequency.exponentialRampToValueAtTime(f[1],ac.currentTime+.18);
+    g.gain.setValueAtTime(.1,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.28);
+    o.start();o.stop(ac.currentTime+.3);
+  }catch(e){}
+}
+function vibe(p=30){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+/* ---- sparkle trail ---- */
+let lastT=0;
+document.addEventListener('pointermove',e=>{
+  const n=Date.now();if(n-lastT<70)return;lastT=n;
+  const s=document.createElement('span');
+  s.textContent=['✦','✧','·','✨'][Math.random()*4|0];
+  s.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;color:#f6d27a;font-size:${10+Math.random()*12}px;pointer-events:none;z-index:40;transition:all .9s;opacity:1`;
+  document.body.appendChild(s);
+  requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*34}px,${20+Math.random()*30}px)`;s.style.opacity=0});
+  setTimeout(()=>s.remove(),950);
+});
+/* ---- cake ---- */
+(function(){
+  const c=$('#candles');
+  for(let i=0;i<5;i++){const d=document.createElement('div');d.className='candle';d.style.left=(6+i*20)+'%';d.innerHTML='<div class="flame"></div>';c.appendChild(d)}
+})();
+function blowCandles(){
+  const k=$('#cake');if(k.classList.contains('out'))return;
+  k.classList.add('out');sfx('pop');vibe([40,30,40]);fire(220);
+  $('#cakeTitle').textContent='Wish granted! 🎉';
+  $('#cakeSub').textContent='Ninte wish nadakkatte! ❤️ (ini nadannillelum kozhappilla ninte life alleeee)';
+  $('#blowBtn').style.display='none';$('#cakeNext').style.display='inline-block';
+}
+/* ---- ONE-TIME LUCK (per device, or per Google account if Firebase is set) one time mattaaaaan ---- */
+const LOCK_KEY='bday19_luck_v1';
+const getPlay=()=>{try{return JSON.parse(localStorage.getItem(LOCK_KEY)||'null')}catch(e){return null}};
+const setPlay=o=>{try{localStorage.setItem(LOCK_KEY,JSON.stringify(o))}catch(e){}};
+let db=null,fbUser=null,fbReady=false;
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function initFirebase(){
+  if(fbReady)return;
+  const b='https://www.gstatic.com/firebasejs/10.12.2/';
+  await loadScript(b+'firebase-app-compat.js');
+  await loadScript(b+'firebase-auth-compat.js');
+  await loadScript(b+'firebase-firestore-compat.js');
+  firebase.initializeApp(CONFIG.firebase);db=firebase.firestore();fbReady=true;
+}
+function showUsed(p){
+  // gift kittiyittund -> gift card + (answers illenkil) 3 chodyam / (undenkil) send buttons veendum kaanikkum
+  if(p&&p.result){renderFinal(p.result,p.answers||null);go('s-final');return}
+  go('s-used');
+}
+async function startLuck(){
+  if(CONFIG.firebase){
+    try{
+      toast('Google sign-in... 🔐');
+      await initFirebase();
+      if(!fbUser){const r=await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());fbUser=r.user}
+      const snap=await db.collection('plays').doc(fbUser.uid).get();
+      if(snap.exists){showUsed(snap.data());return}
+    }catch(e){toast('Google sign-in aayilla. Chrome/Safari-il open cheythu veendum nokku');return}
+  }else{
+    const p=getPlay();
+    if(p){showUsed(p);return}
+  }
+  go('s-luck1');
+}
+function lockNow(){
+  setPlay({started:Date.now()});
+  if(db&&fbUser)db.collection('plays').doc(fbUser.uid).set({started:Date.now()}).catch(()=>{});
+}
+function saveResult(r){
+  const p=getPlay()||{};
+  setPlay({...p,started:p.started||Date.now(),result:r});
+  if(db&&fbUser)db.collection('plays').doc(fbUser.uid).update({result:r}).catch(()=>{});
+}
+function saveAnswers(a){
+  const p=getPlay()||{started:Date.now()};
+  setPlay({...p,answers:a});
+  if(db&&fbUser)db.collection('plays').doc(fbUser.uid).update({answers:a}).catch(()=>{});
+}
+/* =====================  3 QUESTIONS  +  SCREENSHOT  +  INSTAGRAM  ===================== */
+const IG=CONFIG.instagram;
+/* oru string-ile avasaanathe emoji mathram edukkum, text ozhivaakkum */
+function lastEmoji(t){
+  const parts=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(t)].map(x=>x.segment)
+    :(t.match(/(\p{Regional_Indicator}{2}|\p{Extended_Pictographic}(\uFE0F|\p{Emoji_Modifier})?(\u200D\p{Extended_Pictographic}(\uFE0F|\p{Emoji_Modifier})?)*)/gu)||[]);
+  return parts.filter(p=>/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(p)).pop()||'';
+}
+let answers=null,pickedEmoji='',shotCache=null;
+(function buildQuestions(){
+  const list=$('#qList');
+  CONFIG.questions.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='qcard';
+    const l=document.createElement('label');l.textContent=(i+1)+'. '+q.q;d.appendChild(l);
+    if(q.type==='emoji'){
+      const inp=document.createElement('input');inp.type='text';inp.className='emo-input';inp.placeholder='Keyboard-ile emoji idu 😊';
+      inp.setAttribute('autocomplete','off');
+      const pv=document.createElement('div');pv.className='picked';pv.textContent='Oru emoji mathram 👆';
+      inp.addEventListener('input',()=>{
+        const typed=inp.value;pickedEmoji=lastEmoji(typed);inp.value=pickedEmoji;
+        pv.textContent=pickedEmoji?'You picked '+pickedEmoji:(typed?'Text pattilla, emoji mathram 🙂':'Oru emoji mathram 👆');
+      });
+      d.appendChild(inp);d.appendChild(pv);
+    }else{
+      const t=document.createElement('textarea');t.id='qa'+i;t.rows=3;t.maxLength=220;t.placeholder='Type your answer...';
+      t.setAttribute('autocomplete','off');d.appendChild(t);
+    }
+    list.appendChild(d);
+  });
+})();
+function makeCode(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36).toUpperCase().padStart(6,'0').slice(0,6)}
+$('#qSubmit').onclick=()=>{
+  const err=$('#qErr');
+  const vals=CONFIG.questions.map((q,i)=>q.type==='emoji'?pickedEmoji:$('#qa'+i).value.trim());
+  for(let i=0;i<vals.length;i++){
+    const q=CONFIG.questions[i];
+    if(q.type==='emoji'){if(!vals[i]){err.textContent='Question '+(i+1)+': pick an emoji 🙂';return}}
+    else if(vals[i].length<2){err.textContent='Question '+(i+1)+': please write your answer ✍️';return}
+  }
+  err.textContent='';
+  const a={vals,t:Date.now()};a.code=makeCode(JSON.stringify(vals)+a.t);
+  saveAnswers(a);applyAnswers(a);
+  sfx('win');vibe([40,30,40]);fire(160);window.scrollTo(0,0);
+};
+function waveText(el,text){
+  el.innerHTML='';let n=0;
+  text.split(' ').forEach((w,wi,arr)=>{
+    const word=document.createElement('span');word.className='w';
+    [...w].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;s.style.animationDelay=(n++*0.05)+'s';word.appendChild(s)});
+    el.appendChild(word);if(wi<arr.length-1)el.appendChild(document.createTextNode(' '));
+  });
+}
+function applyAnswers(ans){
+  answers=ans||null;shotCache=null;
+  const qa=$('#shotQA'),top=$('#shotRefTop'),bot=$('#shotRefBot');
+  if(!ans){
+    qa.style.display=top.style.display=bot.style.display='none';
+    $('#qBox').style.display='block';$('#sendBox').style.display='none';
+    return;
+  }
+  qa.innerHTML='';
+  CONFIG.questions.forEach((q,i)=>{
+    const w=document.createElement('div');w.className='qa-item';
+    const k=document.createElement('div');k.className='qa-q';k.textContent=(i+1)+'. '+q.short;
+    const v=document.createElement('div');v.className='qa-a'+(q.type==='emoji'?' qa-emoji':'');v.textContent=ans.vals[i];
+    w.appendChild(k);w.appendChild(v);qa.appendChild(w);
+  });
+  const when=new Date(ans.t).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+  top.textContent='#'+ans.code+' • 1/1';
+  bot.textContent='For @'+IG+' • '+when+' • #'+ans.code;
+  qa.style.display='block';top.style.display=bot.style.display='block';
+  $('#qBox').style.display='none';$('#sendBox').style.display='block';
+  waveText($('#waveHint'),'👇 Click the Screenshot button — it goes straight to Instagram 👇');
+  // image munne thanne undakki vekkum (share button thottaal udane share sheet varan)
+  setTimeout(()=>{makeShot().catch(()=>{})},900);
+}
+async function makeShot(){
+  if(!answers)throw new Error('no answers');
+  if(shotCache&&shotCache.code===answers.code)return shotCache;
+  const code=answers.code;
+  window.scrollTo(0,0);
+  const c=await html2canvas($('#shot'),{backgroundColor:null,scale:2,useCORS:true,scrollX:0,scrollY:0});
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  if(!blob)throw new Error('blob');
+  const s={code,blob,url:URL.createObjectURL(blob)};
+  if(answers&&answers.code===code)shotCache=s;
+  return s;
+}
+function saveFile(s){
+  const a=document.createElement('a');a.href=s.url;a.download='birthday-gift-'+s.code+'.png';
+  document.body.appendChild(a);a.click();a.remove();
+}
+function openOverlay(s){
+  $('#shotImg').src=s.url;
+  $('#ovUser').textContent='@'+IG;$('#ovUser2').textContent='@'+IG;
+  $('#imgOverlay').style.display='flex';
+}
+async function doShare(s){
+  const f=new File([s.blob],'birthday-gift-'+s.code+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+    await navigator.share({files:[f],title:'Birthday gift 🎁',text:'For @'+IG});
+    return true;
+  }
+  return false;
+}
+async function sendInstagram(){
+  if(!answers){toast('Answer the 3 questions first 🙂');return}
+  let s;
+  try{toast('Taking screenshot... ⏳');s=await makeShot()}
+  catch(e){toast('Screenshot failed — phone screenshot (power + volume down) edukku 📸');return}
+  let shared=false;
+  try{shared=await doShare(s)}catch(e){if(e&&e.name==='AbortError')return}
+  if(!shared)openChat();   // share sheet illenkil: image save + Instagram chat thurakkum
+}
+function openChat(){
+  const s=shotCache;
+  if(s){
+    try{navigator.clipboard.write([new ClipboardItem({'image/png':s.blob})]).catch(()=>{})}catch(e){}
+    saveFile(s);
+  }
+  window.open('https://ig.me/m/'+IG,'_blank');
+  toast('Image saved 📥 — chat-il attach cheythu ayakku');
+}
+$('#shotBtn').onclick=sendInstagram;
+$('#chatBtn').onclick=openChat;
+$('#closeOv').onclick=()=>{$('#imgOverlay').style.display='none'};
+$('#shareBtn').onclick=async()=>{
+  try{const s=shotCache||await makeShot();await doShare(s)}catch(e){}
+};
+</script>
+</body>
+</html>
